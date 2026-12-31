@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바로보기 · 꿰뚫기 자료실</title>
+<style>
+:root{--g:#1F7A4D;--gl:#7fd3a8;--r:#ff9d8a;--card:#1a1f1c;--ink:#f2f2ee;--mut:#a9b3ad}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.6;-webkit-text-size-adjust:100%}
+a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}:focus-visible{outline:3px solid var(--gl);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:2;background:#000;border-bottom:1px solid #2c342f}.bar>div{max-width:720px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:10px;min-height:52px}
+.bar a{color:var(--gl);text-decoration:none;font-weight:700;padding:6px 0;white-space:nowrap}.bar b{flex:1;text-align:center;font-size:16px}
+.bar a:last-child{min-width:62px;text-align:right}main{max-width:1000px;margin:auto;padding:10px 8px 40px}img{display:block;width:100%;height:auto;background:#fff;margin-bottom:10px;border-radius:4px}
+</style></head><body><div class="bar"><div><a href="./">‹ 자료실</a><b id="t"></b><a id="d" download>내려받기</a></div></div><main id="m"></main>
+<script>
+const D={"kkwettulgi": {"n": "핵심 꿰뚫기", "p": [[1600, 2265, "c9ee3c"]]}, "kkwettulgi-answer": {"n": "핵심 꿰뚫기 완성본", "p": [[1600, 2265, "ba156b"]]}, "review": {"n": "복습 문제", "p": [[1600, 2265, "a6d5c8"], [1600, 2265, "857112"]]}, "review-answer": {"n": "복습 문제 해설", "p": [[1600, 2265, "b76a2a"], [1600, 2265, "04da2e"]]}};
+const k=new URLSearchParams(location.search).get('f'),f=Object.hasOwn(D,k)?k:'review',d=D[f];
+document.title=d.n+' · 꿰뚫기 자료실';t.textContent=d.n;const dl=document.getElementById('d');dl.href=f+'.pdf';dl.download='B. 우주의 시작과 원소의 생성_'+d.n+'.pdf';
+m.innerHTML=d.p.map((p,i)=>`<img src="view/${f}-${i+1}.webp?${p[2]}" width="${p[0]}" height="${p[1]}" alt="${d.n} ${i+1}쪽"${i?' loading="lazy"':''}>`).join('');
+</script></body></html>
